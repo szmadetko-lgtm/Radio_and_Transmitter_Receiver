@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="SIGNAL STATION — cyfrowa komunikacja i generator sygnałów testowych.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>SIGNAL STATION</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◉</span><div><b>SIGNAL STATION</b><small> DIGITAL COMMUNICATION</small></div></div>
+    <div class="status"><span id="statusDot"></span><span id="statusText">OFFLINE</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-view="communication">◫ <span>Communication</span></button>
+      <button class="nav" data-view="generator">〰 <span>Signal Generator</span></button>
+      <button class="nav" data-view="channels">▤ <span>Channels</span></button>
+      <button class="nav" data-view="history">◷ <span>History</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Settings</span></button>
+      <div class="side-note">Dane zapisywane lokalnie na tym urządzeniu.</div>
+    </aside>
+    <main>
+      <section class="view active" id="dashboard">
+        <div class="heading"><div><p class="eyebrow">CENTRUM KONTROLI</p><h1>Dashboard</h1><p class="muted">Witaj w SIGNAL STATION.</p></div><span class="pill" id="modePill">OFFLINE MODE</span></div>
+        <div class="cards">
+          <article class="card"><small>TRYB PRACY</small><h2 id="dashMode">Offline</h2><p class="muted">Ręczne przełączanie w ustawieniach</p></article>
+          <article class="card"><small>POKÓJ ONLINE</small><h2 id="dashRoom">general</h2><p class="muted">Wymiana wiadomości przez serwer</p></article>
+          <article class="card"><small>ZAPISANE WIADOMOŚCI</small><h2 id="dashCount">0</h2><p class="muted">Historia na tym urządzeniu</p></article>
+        </div>
+        <article class="panel"><h3>Informacje o trybie offline</h3><p>Bez internetu aplikacja nadal działa, zapisuje lokalne dane i generuje testowe sygnały cyfrowe. Offline nie oznacza automatycznie połączenia z innymi urządzeniami.</p></article>
+      </section>
+
+      <section class="view" id="communication">
+        <div class="heading"><div><p class="eyebrow">WIADOMOŚCI CYFROWE</p><h1>Communication</h1><p class="muted">Offline: lokalny dziennik. Online: pokój współdzielony.</p></div></div>
+        <div class="panel controls">
+          <label>Twój pseudonim<input id="nickname" maxlength="32" value="Operator"></label>
+          <label>Pokój online<input id="room" maxlength="48" value="general"></label>
+          <button class="primary" id="connectBtn">Połącz online</button>
+          <button class="secondary" id="disconnectBtn">Rozłącz</button>
+        </div>
+        <div class="panel chat-panel"><div id="messages" class="messages"><div class="empty">Brak wiadomości. Napisz pierwszą wiadomość.</div></div>
+          <form id="messageForm" class="composer"><input id="messageInput" maxlength="1000" placeholder="Wpisz wiadomość..." autocomplete="off" required><button class="primary">Wyślij</button></form>
+        </div>
+      </section>
+
+      <section class="view" id="generator">
+        <div class="heading"><div><p class="eyebrow">NARZĘDZIA TESTOWE</p><h1>Signal Generator</h1><p class="muted">Generuje cyfrowy wzorzec testowy w aplikacji — nie fale radiowe.</p></div></div>
+        <div class="panel generator">
+          <label>Częstotliwość testowa (Hz)<input id="freq" type="number" min="1" max="20000" value="440"></label>
+          <label>Typ sygnału<select id="wave"><option value="sine">Sinus</option><option value="square">Prostokątny</option><option value="triangle">Trójkątny</option><option value="sawtooth">Piłokształtny</option></select></label>
+          <div class="actions"><button class="primary" id="startTone">Uruchom test audio</button><button class="secondary" id="stopTone">Zatrzymaj</button></div>
+          <canvas id="scope" width="900" height="180"></canvas><p class="muted" id="generatorState">Generator zatrzymany.</p>
+        </div>
+      </section>
+
+      <section class="view" id="channels">
+        <div class="heading"><div><p class="eyebrow">ZAPISANE USTAWIENIA</p><h1>Channels</h1><p class="muted">Kanały są przechowywane lokalnie w tej przeglądarce.</p></div></div>
+        <form class="panel channel-form" id="channelForm"><label>Nazwa kanału<input id="channelName" placeholder="np. Test 1" required></label><label>Częstotliwość testowa (Hz)<input id="channelFreq" type="number" min="1" max="20000" value="440" required></label><button class="primary">Zapisz kanał</button></form>
+        <div id="channelList" class="list"></div>
+      </section>
+
+      <section class="view" id="history">
+        <div class="heading"><div><p class="eyebrow">ARCHIWUM</p><h1>History</h1><p class="muted">Lokalna historia wiadomości i zdarzeń.</p></div><button class="secondary" id="clearHistory">Wyczyść historię</button></div>
+        <div id="historyList" class="list"></div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="heading"><div><p class="eyebrow">KONFIGURACJA</p><h1>Settings</h1><p class="muted">Bez konta i bez logowania.</p></div></div>
+        <div class="panel settings-grid">
+          <div><h3>Tryb aplikacji</h3><p class="muted">Wybierz, czy aplikacja ma korzystać z serwera online.</p></div>
+          <div class="mode-switch"><button id="offlineBtn" class="mode-choice selected">◉ Offline Mode</button><button id="onlineBtn" class="mode-choice">◎ Online Mode</button></div>
+          <div><h3>Instalacja PWA</h3><p class="muted">Zainstaluj SIGNAL STATION w Windows z menu Chrome lub Edge. Instalacja wymaga HTTPS albo localhost.</p></div>
+          <button id="installBtn" class="primary" disabled>Instaluj aplikację</button>
+          <div><h3>Dane lokalne</h3><p class="muted">Dane należą do profilu tej przeglądarki na tym urządzeniu. Wyczyszczenie danych przeglądarki może je usunąć.</p></div>
+          <button id="exportBtn" class="secondary">Eksportuj kopię danych</button>
+        </div>
+      </section>
+      <footer> SIGNAL STATION <span>•</span> PWA / LOCAL-FIRST</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
