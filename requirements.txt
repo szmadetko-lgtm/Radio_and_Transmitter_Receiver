@@ -1,1 +1,2 @@
-# M&E-AI: free public data sources; no Google OAuth, Gmail or paid API dependencies.
+fastapi>=0.110
+uvicorn[standard]>=0.27
