@@ -1,0 +1,1 @@
+# M&E-AI: free public data sources; no Google OAuth, Gmail or paid API dependencies.
